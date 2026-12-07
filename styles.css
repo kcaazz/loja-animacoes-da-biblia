@@ -344,3 +344,25 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .aba{font-size:.78rem;padding:.55em .8em;gap:6px}
   .aba svg{width:16px;height:16px}
 }
+
+/* ---------- página de uma lista (ex.: /avos/) ---------- */
+.foco{position:relative;isolation:isolate;padding:calc(var(--topo) + 40px) 0 70px;color:#fff;overflow:hidden}
+.foco-fundo{position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(ellipse 45% 35% at 12% 14%, rgba(255,180,80,.38), transparent 70%),
+  linear-gradient(180deg,#151d40 0%,#2b2a63 34%,#4a3768 52%,var(--papel) 52.1%,var(--papel) 100%)}
+.foco-cab{display:flex;align-items:flex-end;gap:28px;margin-bottom:34px;min-height:260px}
+.foco-pers{width:150px;flex:none;filter:drop-shadow(0 14px 14px rgba(10,8,30,.5))}
+.foco .titulo-cinzel{font-size:clamp(2rem,4.8vw,3.6rem);margin:12px 0 10px}
+.foco-sub{font-size:1.12rem;font-weight:600;color:#efeaf9;max-width:720px}
+.foco-aviso{margin-top:10px;font-size:.9rem;font-weight:700;color:var(--amarelo)}
+.foco .grade{color:var(--tinta)}
+.foco-outras{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:40px;color:var(--tinta);font-size:.95rem}
+.foco-outras a{padding:7px 14px;border:2px solid var(--tinta);border-radius:999px;background:#fff;font-weight:700;text-decoration:none}
+.foco-outras a:hover{background:var(--amarelo)}
+.foco-outras .foco-tudo{background:var(--amarelo);box-shadow:0 3px 0 var(--tinta)}
+@media (max-width:640px){
+  .foco{padding-top:calc(var(--topo) + 20px)}
+  .foco-cab{gap:14px;min-height:0;align-items:center}
+  .foco-pers{width:84px}
+  .foco-fundo{background:radial-gradient(ellipse 60% 25% at 10% 8%, rgba(255,180,80,.38), transparent 70%),linear-gradient(180deg,#151d40 0%,#2b2a63 30%,#4a3768 40%,var(--papel) 40.1%,var(--papel) 100%)}
+}

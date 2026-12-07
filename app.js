@@ -180,16 +180,8 @@
   $("#atalhos").innerHTML = ABAS.map((a, i) => `<a class="atalho entra" style="transition-delay:${i * 60}ms" href="#loja" data-aba-link="${a}"><span class="atalho-ic">${IC[a]}</span><b>${a}</b><small>${DESC[a]}</small></a>`).join("");
 
   // ===== Natal =====
-  const NATAL = [
-    { nome: "Crianças até 6", img: "menino", ids: ["K01", "K04", "J13", "K11", "K12"] },
-    { nome: "Crianças 7 a 12", img: "davi", ids: ["B02", "K03", "K10", "B04"] },
-    { nome: "Jovens", img: "pedro", ids: ["B01", "B03", "B11", "F21", "F03"] },
-    { nome: "Para ela", img: "ester", ids: ["B13", "B21", "F14", "E02", "F10"] },
-    { nome: "Para ele", img: "moises", ids: ["B11", "B29", "F21", "F05", "E03", "B26"] },
-    { nome: "Avós", img: "abraao", ids: ["B14", "B20", "B16", "C07"] },
-    { nome: "Família toda", img: "jesus", ids: ["J12", "J10", "C11", "C13", "J01", "C10"] },
-    { nome: "Amigo secreto", img: "noe", ids: ["F14", "F15", "C12", "J01", "F20"] },
-  ];
+  const LISTAS = window.LISTAS || [];
+  const NATAL = LISTAS.filter((l) => l.natal);
   const perfis = $("#perfis"), natalLista = $("#natalLista");
   perfis.innerHTML = NATAL.map((n, i) => `<button class="perfil" role="tab" aria-selected="${i === 0}" data-i="${i}"><img src="img/${n.img}.png" alt="" loading="lazy">${n.nome}</button>`).join("");
   const mostraNatal = (i) => {
@@ -299,7 +291,33 @@
   btnMenu.addEventListener("click", () => { const ab = menu.classList.toggle("aberto"); btnMenu.setAttribute("aria-expanded", String(ab)); });
   menu.addEventListener("click", (e) => { if (e.target.closest("a")) { menu.classList.remove("aberto"); btnMenu.setAttribute("aria-expanded", "false"); } });
 
-  mostraNatal(0);
+  // ===== Página de uma lista só (ex.: /avos/) =====
+  const FOCO = LISTAS.find((l) => l.slug === document.body.dataset.lista);
+  if (FOCO) {
+    const outras = LISTAS.filter((l) => l !== FOCO);
+    const itens = FOCO.ids.map((id) => porId[id]).filter(Boolean);
+    $(".hero").insertAdjacentHTML("beforebegin", `<section class="foco" id="foco">
+      <div class="foco-fundo" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="foco-cab">
+          <img class="foco-pers" src="img/${FOCO.img}.png" alt="">
+          <div>
+            <span class="etiqueta etiqueta-g">${FOCO.natal ? "PRESENTES DE NATAL" : "SELEÇÃO DO CANAL"}</span>
+            <h1 class="titulo-cinzel">${esc(FOCO.titulo)}</h1>
+            <p class="foco-sub">${esc(FOCO.sub)}</p>
+            <p class="foco-aviso">${itens.length} produtos escolhidos pela equipe. Você compra direto na Amazon e vê lá o preço e a data de entrega para o seu CEP.</p>
+          </div>
+        </div>
+        <div class="grade">${itens.map(card).join("")}</div>
+        <div class="foco-outras"><b>Outras listas:</b>${outras.map((l) => `<a href="${l.slug}/">${esc(l.nome)}</a>`).join("")}<a href="./" class="foco-tudo">Ver a loja inteira →</a></div>
+      </div></section>`);
+    $(".hero").remove(); $("#foco").id = "inicio";
+    document.title = `${FOCO.titulo} · Loja Animações da Bíblia`;
+    // links internos (#natal, #loja) rolam na própria página
+    document.addEventListener("click", (e) => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const alvo = document.querySelector(a.getAttribute("href")); if (alvo) { e.preventDefault(); alvo.scrollIntoView({ behavior: "smooth" }); } });
+    const ixN = NATAL.indexOf(FOCO);
+    mostraNatal(ixN >= 0 ? ixN : 0);
+  } else mostraNatal(0);
   renderLoja();
   observa(document);
 })();
