@@ -187,9 +187,12 @@
   const mostraNatal = (i) => {
     perfis.querySelectorAll(".perfil").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.i === i)));
     natalLista.innerHTML = NATAL[i].ids.map((id) => porId[id]).filter(Boolean).map(card).join("");
+    const nl = $("#natalLink"); if (nl) { nl.href = NATAL[i].slug + "/"; nl.textContent = `Ver a página só com presentes: ${NATAL[i].nome} →`; }
     observa(natalLista);
   };
   perfis.addEventListener("click", (e) => { const b = e.target.closest(".perfil"); if (b) { mostraNatal(+b.dataset.i); b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } });
+
+  const nls = $("#natalListas"); if (nls) nls.innerHTML = `<b>Listas prontas:</b>${LISTAS.map((l) => `<a href="${l.slug}/">${esc(l.nome)}</a>`).join("")}`;
 
   // ===== Loja =====
   const estado = { aba: "Todos", pub: "", trad: "" };
